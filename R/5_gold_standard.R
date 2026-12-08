@@ -236,7 +236,7 @@ gold_standard_default <- function(
     gold_sim_outputs[[i]] <- lst(meta, counts)
 
     end_state <- counts[nrow(counts), ] |> as.matrix()
-    if (!to_ %in% gold_sim_vectors) {
+    if (!to_ %in% names(gold_sim_vectors)) {
       gold_sim_vectors[[to_]] <- end_state
     } else {
       gold_sim_vectors[[to_]] <- cbind(gold_sim_vectors[[to_]], end_state)
