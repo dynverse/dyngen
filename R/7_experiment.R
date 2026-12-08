@@ -16,8 +16,9 @@
 #'   cells along each edge in order to perform weighted sampling.
 #' @param num_timepoints \[synchronised\] The number of time points used in the experiment.
 #' @param pct_between \[synchronised\] The percentage of 'unused' simulation time.
-#' @param realcount The name of a dataset in [realcounts]. If `NULL`, a random
-#'   dataset will be sampled from [realcounts].
+#' @param realcount The name of a dataset in [realcounts], or a count matrix
+#'   (dense or sparse) with cells in the rows and genes in the columns.
+#'   If `NULL`, a random dataset will be sampled from [realcounts].
 #' @param map_reference_cpm Whether or not to try to match the CPM distribution to that of a reference dataset.
 #' @param map_reference_ls Whether or not to try to match the distribution of the library sizes to that of the reference dataset.
 #'
@@ -422,8 +423,9 @@ experiment_synchronised <- function(
     } else if (is.matrix(realcount_) || is_sparse(realcount_)) {
       realcount_
     } else {
-      stop("realcount should be a url from dyngen::realcounts, or a sparse count matrix.")
+      stop("realcount should be the name of a dataset in dyngen::realcounts, or a count matrix.")
     }
 
-  realcount
+  # the count simulation works directly on the slots of a column-compressed sparse matrix
+  as(as(as(realcount, "dMatrix"), "generalMatrix"), "CsparseMatrix")
 }
