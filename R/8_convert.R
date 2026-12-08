@@ -32,7 +32,7 @@ as_dyno <- function(
   store_cellwise_grn = !is.null(model$experiment$cellwise_grn),
   store_rna_velocity = !is.null(model$experiment$rna_velocity)
 ) {
-  requireNamespace("dynwrap")
+  .require_format_packages("dyno")
 
   assert_that(
     !is.null(model$experiment),
@@ -117,7 +117,7 @@ as_anndata <- function(
   store_cellwise_grn = !is.null(model$experiment$cellwise_grn),
   store_rna_velocity = !is.null(model$experiment$rna_velocity)
 ) {
-  requireNamespace("anndataR")
+  .require_format_packages("anndata")
 
   assert_that(
     !is.null(model$experiment),
@@ -184,8 +184,7 @@ as_sce <- function(
   store_cellwise_grn = !is.null(model$experiment$cellwise_grn),
   store_rna_velocity = !is.null(model$experiment$rna_velocity)
 ) {
-  requireNamespace("SingleCellExperiment")
-  requireNamespace("SummarizedExperiment")
+  .require_format_packages("sce")
 
   assert_that(
     !is.null(model$experiment),
@@ -258,7 +257,7 @@ as_seurat <- function(
   store_cellwise_grn = !is.null(model$experiment$cellwise_grn),
   store_rna_velocity = !is.null(model$experiment$rna_velocity)
 ) {
-  requireNamespace("Seurat")
+  .require_format_packages("seurat")
 
   assert_that(
     !is.null(model$experiment),
@@ -467,4 +466,62 @@ wrap_dataset <- function(
     store_cellwise_grn = store_cellwise_grn,
     store_rna_velocity = store_rna_velocity
   )
+}
+
+# The packages that an output format needs. dyngen only suggests them.
+.format_packages <- list(
+  dyno = list(
+    packages = "dynwrap",
+    to = "to convert a model to a dyno dataset",
+    bioconductor = FALSE
+  ),
+  anndata = list(
+    packages = "anndataR",
+    to = "to convert a model to an AnnData object",
+    bioconductor = TRUE
+  ),
+  sce = list(
+    packages = c("SingleCellExperiment", "SummarizedExperiment"),
+    to = "to convert a model to a SingleCellExperiment object",
+    bioconductor = TRUE
+  ),
+  seurat = list(
+    packages = "Seurat",
+    to = "to convert a model to a Seurat object",
+    bioconductor = FALSE
+  )
+)
+
+# Stop with installation instructions if a package for this output format is missing.
+.require_format_packages <- function(format) {
+  required <- .format_packages[[format]]
+  if (is.null(required)) {
+    return(invisible(TRUE))
+  }
+  .require_packages(required$packages, required$to, bioconductor = required$bioconductor)
+}
+
+# Stop with installation instructions if packages that dyngen only suggests are missing.
+.require_packages <- function(packages, to, bioconductor = FALSE) {
+  missing <- packages[!vapply(packages, .is_installed, logical(1))]
+  if (length(missing) == 0) {
+    return(invisible(TRUE))
+  }
+
+  quoted <- paste0("\"", missing, "\"", collapse = ", ")
+  if (length(missing) > 1) {
+    quoted <- paste0("c(", quoted, ")")
+  }
+  stop(
+    if (length(missing) > 1) "Packages " else "Package ",
+    paste0("'", missing, "'", collapse = " and "),
+    if (length(missing) > 1) " are" else " is",
+    " needed ", to, ".\n",
+    "Install with: ", if (bioconductor) "BiocManager::install(" else "install.packages(", quoted, ")",
+    call. = FALSE
+  )
+}
+
+.is_installed <- function(package) {
+  requireNamespace(package, quietly = TRUE)
 }
