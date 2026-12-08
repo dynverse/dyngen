@@ -540,7 +540,8 @@ backbone_disconnected <- function(
     length(reps) == 1
   )
 
-  common_modules <- paste0("B", seq_len(num_common_modules))
+  # paste0("B", seq_len(0)) would be "B", i.e. one module instead of none
+  common_modules <- if (num_common_modules > 0) paste0("B", seq_len(num_common_modules)) else character(0)
 
   module_info <- bind_rows(
     tibble(
