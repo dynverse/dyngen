@@ -1,5 +1,11 @@
 context("generate_dataset")
 
+# The model below uses the reference network and count matrix that dyngen downloads from GitHub.
+# These tests are skipped when that is not possible or not allowed.
+skip_on_cran()
+skip_if_not_installed("curl")
+skip_if_offline("github.com")
+
 backbone <- backbone_linear()
 total_time <- simtime_from_backbone(backbone)
 
@@ -43,9 +49,6 @@ test_that("output contains the desired objects", {
   expect_equal(dataset$cell_ids, rownames(dataset$counts))
   expect_equal(dataset$feature_ids, colnames(dataset$counts))
 })
-
-# skip on cran because some dependencies might be missing
-skip_on_cran()
 
 test_that("check plot", {
   expect_is(out$plot, "ggplot")

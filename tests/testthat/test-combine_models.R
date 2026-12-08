@@ -32,6 +32,11 @@ context("combine_models")
 #   generate_cells()
 
 test_that("combine before experiment", {
+  # generate_experiment() downloads the reference count matrix from GitHub
+  skip_on_cran()
+  skip_if_not_installed("curl")
+  skip_if_offline("github.com")
+
   # reuse example_model for the sake of time
   model_a <- example_model
   model_a$experiment <- NULL
