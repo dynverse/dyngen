@@ -30,7 +30,8 @@ The directory is created if it does not exist yet.}
 
 \item{store_cellwise_grn}{Whether or not to also store cellwise GRN information.}
 
-\item{store_rna_velocity}{WHether or not to store the log propensity ratios.}
+\item{store_rna_velocity}{Whether or not to store the RNA velocity of each gene in each cell.
+See \code{compute_rna_velocity} in \code{\link[=simulation_default]{simulation_default()}} for how it is defined.}
 }
 \value{
 A list containing a dyngen model (\code{li$model}) and a dynwrap dataset (\code{li$dataset}).

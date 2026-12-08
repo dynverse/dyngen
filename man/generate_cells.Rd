@@ -59,7 +59,11 @@ simulation_type_knockdown(
 
 \item{compute_dimred}{Whether to perform a dimensionality reduction after simulation.}
 
-\item{compute_rna_velocity}{Whether or not to compute the propensity ratios after simulation.}
+\item{compute_rna_velocity}{Whether or not to compute the RNA velocity of each gene at each simulation step.
+This is the rate at which the number of mRNA molecules of the gene changes, counting pre-mRNA and mRNA together:
+the propensity of its transcription minus the propensities of the degradation of its pre-mRNA and of its mRNA.
+Splicing does not change this number. Methods that estimate RNA velocity from data usually estimate
+the change in the number of spliced mRNA molecules instead.}
 
 \item{kinetics_noise_function}{A function that will generate noise to the kinetics of each simulation.
 It takes the \code{feature_info} and \code{feature_network} as input parameters,
