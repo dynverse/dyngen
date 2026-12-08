@@ -71,7 +71,12 @@ modifies them, and returns them as a list. See \code{\link[=kinetics_noise_none]
 
 \item{num_simulations}{The number of simulations to run.}
 
-\item{seed}{A set of seeds for each of the simulations.}
+\item{seed}{A set of seeds for each of the simulations. \code{\link[=generate_cells]{generate_cells()}} calls \code{\link[=set.seed]{set.seed()}} with the seed
+of a simulation before it runs that simulation. Unless the simulations run in parallel, this also changes
+the state of the random number generator of the R session.
+By default the seeds are sampled from \code{1} to \code{10 * num_simulations}, separately for each call of
+\code{\link[=simulation_type_wild_type]{simulation_type_wild_type()}} and \code{\link[=simulation_type_knockdown]{simulation_type_knockdown()}}, so the same seed can occur in both.
+A wild-type and a knockdown simulation with the same seed are identical up to the knockdown.}
 
 \item{timepoint}{The relative time point of the knockdown}
 

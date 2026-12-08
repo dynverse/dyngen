@@ -593,7 +593,12 @@ kinetics_noise_simple <- function(mean = 1, sd = .005) {
 }
 
 #' @param num_simulations The number of simulations to run.
-#' @param seed A set of seeds for each of the simulations.
+#' @param seed A set of seeds for each of the simulations. [generate_cells()] calls [set.seed()] with the seed
+#'   of a simulation before it runs that simulation. Unless the simulations run in parallel, this also changes
+#'   the state of the random number generator of the R session.
+#'   By default the seeds are sampled from `1` to `10 * num_simulations`, separately for each call of
+#'   [simulation_type_wild_type()] and [simulation_type_knockdown()], so the same seed can occur in both.
+#'   A wild-type and a knockdown simulation with the same seed are identical up to the knockdown.
 #' @rdname generate_cells
 #' @export
 simulation_type_wild_type <- function(num_simulations, seed = sample.int(10 * num_simulations, num_simulations)) {
