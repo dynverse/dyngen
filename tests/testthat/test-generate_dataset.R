@@ -1,5 +1,3 @@
-context("generate_dataset")
-
 # The model below uses the reference network and count matrix that dyngen downloads from GitHub.
 # These tests are skipped when that is not possible or not allowed.
 skip_on_cran()
@@ -45,13 +43,13 @@ test_that("output contains the desired objects", {
   expect_true(all(sapply(expected_names, function(nam) !is.null(dataset[[nam]]))))
 
   # simple checks
-  expect_is(dataset$counts, "Matrix")
+  expect_s4_class(dataset$counts, "Matrix")
   expect_equal(dataset$cell_ids, rownames(dataset$counts))
   expect_equal(dataset$feature_ids, colnames(dataset$counts))
 })
 
 test_that("check plot", {
-  expect_is(out$plot, "ggplot")
+  expect_s3_class(out$plot, "ggplot")
 })
 
 

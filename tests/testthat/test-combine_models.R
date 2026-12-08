@@ -1,5 +1,3 @@
-context("combine_models")
-
 # backbone <- backbone_linear()
 #
 # model_common <- initialise_model(
@@ -21,14 +19,14 @@ context("combine_models")
 #     compute_rna_velocity = TRUE
 #   ),
 #   verbose = FALSE
-# ) %>%
-#   generate_tf_network() %>%
+# ) |>
+#   generate_tf_network() |>
 #   generate_feature_network()
 #
 # model_a <-
-#   model_common %>%
-#   generate_kinetics() %>%
-#   generate_gold_standard() %>%
+#   model_common |>
+#   generate_kinetics() |>
+#   generate_gold_standard() |>
 #   generate_cells()
 
 test_that("combine before experiment", {
@@ -42,20 +40,20 @@ test_that("combine before experiment", {
   model_a$experiment <- NULL
 
   model_aa <-
-    combine_models(list(left = model_a, right = model_a)) %>%
+    combine_models(list(left = model_a, right = model_a)) |>
     generate_experiment()
 
-  expect_is(model_aa$simulations$meta, "data.frame")
+  expect_s3_class(model_aa$simulations$meta, "data.frame")
   expect_true(any(grepl("left_", model_aa$simulations$meta$from)))
   expect_true(any(grepl("right_", model_aa$simulations$meta$from)))
 
-  expect_is(model_aa$experiment$cell_info, "data.frame")
+  expect_s3_class(model_aa$experiment$cell_info, "data.frame")
   expect_true(any(grepl("left_", model_aa$experiment$cell_info$from)))
   expect_true(any(grepl("right_", model_aa$experiment$cell_info$from)))
 
-  expect_is(model_aa$simulations$dimred, "matrix")
-  expect_is(model_aa$experiment$cellwise_grn, "Matrix")
-  expect_is(model_aa$experiment$rna_velocity, "Matrix")
+  expect_true(is.matrix(model_aa$simulations$dimred))
+  expect_s4_class(model_aa$experiment$cellwise_grn, "Matrix")
+  expect_s4_class(model_aa$experiment$rna_velocity, "Matrix")
 })
 
 test_that("combine after experiment", {
@@ -68,11 +66,11 @@ test_that("combine after experiment", {
 
   model_bb <- combine_models(list(left = model_b, right = model_b))
 
-  expect_is(model_bb$simulations$meta, "data.frame")
+  expect_s3_class(model_bb$simulations$meta, "data.frame")
   expect_true(any(grepl("left_", model_bb$simulations$meta$from)))
   expect_true(any(grepl("right_", model_bb$simulations$meta$from)))
 
-  expect_is(model_bb$experiment$cell_info, "data.frame")
+  expect_s3_class(model_bb$experiment$cell_info, "data.frame")
   expect_true(any(grepl("left_", model_bb$experiment$cell_info$from)))
   expect_true(any(grepl("right_", model_bb$experiment$cell_info$from)))
 

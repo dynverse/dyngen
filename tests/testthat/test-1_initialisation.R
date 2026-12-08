@@ -1,5 +1,3 @@
-context("1_initialisation")
-
 backbone <- backbone(
   module_info = tibble(
     module_id = c("A", "B"),
