@@ -196,7 +196,7 @@ kinetics_random_distributions <- function() {
   )
 
   # sample kinetics from dataset for non-tfs
-  feature_info_nontf <- params$sampler_tfs(
+  feature_info_nontf <- params$sampler_nontfs(
     feature_info |> filter(!.data$is_tf),
     feature_network,
     cache_dir = model$download_cache_dir,
