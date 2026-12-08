@@ -94,6 +94,14 @@ A dyngen model.
 of the simulations.
 \code{\link[=simulation_default]{simulation_default()}} is used to configure parameters pertaining this process.
 }
+\details{
+After the simulations have run, every simulation step is mapped to the gold standard step that it is most
+similar to (see \code{distance_metric} in \code{\link[=initialise_model]{initialise_model()}}). This gives the edge of the backbone that the step
+is on and how far along that edge it is. These positions are then rescaled for each edge separately, so that
+the steps that were mapped to an edge span it from its start to its end. On an edge with only a few steps,
+for instance a branch that is rarely taken or one that a knockdown has disabled, these steps are thereby
+spread out over the whole edge.
+}
 \examples{
 library(dplyr)
 model <-

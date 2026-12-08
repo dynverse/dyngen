@@ -4,6 +4,14 @@
 #' of the simulations.
 #' [simulation_default()] is used to configure parameters pertaining this process.
 #'
+#' @details
+#' After the simulations have run, every simulation step is mapped to the gold standard step that it is most
+#' similar to (see `distance_metric` in [initialise_model()]). This gives the edge of the backbone that the step
+#' is on and how far along that edge it is. These positions are then rescaled for each edge separately, so that
+#' the steps that were mapped to an edge span it from its start to its end. On an edge with only a few steps,
+#' for instance a branch that is rarely taken or one that a knockdown has disabled, these steps are thereby
+#' spread out over the whole edge.
+#'
 #' @param model A dyngen intermediary model for which the gold standard been generated with [generate_gold_standard()].
 #' @param burn_time The burn in time of the system, used to determine an initial state vector. If `NULL`, the burn time will be inferred from the backbone.
 #' @param total_time The total simulation time of the system. If `NULL`, the simulation time will be inferred from the backbone.
