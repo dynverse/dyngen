@@ -45,7 +45,6 @@ plot_backbone_statenet <- function(model, detailed = FALSE) {
         module_progression = .data$mod_diff
       ) |>
       mutate(
-        from_cap = ifelse(.data$from == .data$from_, large_cap, small_cap),
         to_cap = ifelse(.data$to == .data$to_, large_cap, small_cap)
       )
     nodes <- tibble(
@@ -58,7 +57,6 @@ plot_backbone_statenet <- function(model, detailed = FALSE) {
       main = TRUE
     )
     edges <- edges |> mutate(
-      from_cap = large_cap,
       to_cap = large_cap
     )
   }
@@ -68,11 +66,13 @@ plot_backbone_statenet <- function(model, detailed = FALSE) {
   r <- .05
   arrow <- grid::arrow(type = "closed", length = grid::unit(3, "mm"))
 
+  # Edges only get an end cap: with both a start and an end cap, ggraph 2.2.2
+  # writes past the end of its coordinates when an edge is shorter than its
+  # start cap, which crashes R on Windows. The node is drawn over the start.
   ggraph(gr, layout = "igraph", algorithm = "kk") +
     geom_edge_fan(
       aes(
         label = .data$module_progression,
-        start_cap = circle(.data$from_cap, "mm"),
         end_cap = circle(.data$to_cap, "mm")
       ),
       arrow = arrow,
@@ -124,11 +124,14 @@ plot_backbone_modulenet <- function(model) {
   arrow_up <- grid::arrow(type = "closed", angle = 30, length = grid::unit(3, "mm"))
   arrow_down <- grid::arrow(type = "closed", angle = 89, length = grid::unit(3, "mm"))
 
+  # Edges only get an end cap: with both a start and an end cap, ggraph 2.2.2
+  # writes past the end of its coordinates when an edge is shorter than its
+  # start cap, which crashes R on Windows. The node is drawn over the start.
   ggraph(gr, layout = "manual", x = layout$x, y = layout$y) +
-    geom_edge_loop(aes(width = strength, strength = str, filter = effect >= 0 & from == to), arrow = arrow_up, start_cap = cap, end_cap = cap) +
-    geom_edge_loop(aes(width = strength, strength = str, filter = effect < 0 & from == to), arrow = arrow_down, start_cap = cap, end_cap = cap) +
-    geom_edge_fan(aes(width = strength, filter = effect >= 0 & from != to), arrow = arrow_up, start_cap = cap, end_cap = cap) +
-    geom_edge_fan(aes(width = strength, filter = effect < 0 & from != to), arrow = arrow_down, start_cap = cap, end_cap = cap) +
+    geom_edge_loop(aes(width = strength, strength = str, filter = effect >= 0 & from == to), arrow = arrow_up, end_cap = cap) +
+    geom_edge_loop(aes(width = strength, strength = str, filter = effect < 0 & from == to), arrow = arrow_down, end_cap = cap) +
+    geom_edge_fan(aes(width = strength, filter = effect >= 0 & from != to), arrow = arrow_up, end_cap = cap) +
+    geom_edge_fan(aes(width = strength, filter = effect < 0 & from != to), arrow = arrow_down, end_cap = cap) +
     geom_node_circle(aes(r = r, colour = name), fill = "white") +
     geom_node_text(aes(label = name)) +
     theme_graph(base_family = "Helvetica") +
@@ -230,12 +233,15 @@ plot_feature_network <- function(
   arrow_up <- grid::arrow(type = "closed", angle = 30, length = grid::unit(3, "mm"))
   arrow_down <- grid::arrow(type = "closed", angle = 89, length = grid::unit(3, "mm"))
 
+  # Edges only get an end cap: with both a start and an end cap, ggraph 2.2.2
+  # writes past the end of its coordinates when an edge is shorter than its
+  # start cap, which crashes R on Windows. The node is drawn over the start.
   ggraph(gr, layout = "manual", x = layout$x, y = layout$y) +
-    geom_edge_loop(aes(strength = str, filter = !is.na(effect) & effect >= 0 & from == to), arrow = arrow_up, start_cap = cap, end_cap = cap) +
-    geom_edge_loop(aes(strength = str, filter = !is.na(effect) & effect < 0 & from == to), arrow = arrow_down, start_cap = cap, end_cap = cap) +
+    geom_edge_loop(aes(strength = str, filter = !is.na(effect) & effect >= 0 & from == to), arrow = arrow_up, end_cap = cap) +
+    geom_edge_loop(aes(strength = str, filter = !is.na(effect) & effect < 0 & from == to), arrow = arrow_down, end_cap = cap) +
     geom_edge_loop(aes(strength = str, filter = is.na(effect) & from == to)) +
-    geom_edge_fan(aes(filter = !is.na(effect) & effect >= 0 & from != to), arrow = arrow_up, start_cap = cap, end_cap = cap) +
-    geom_edge_fan(aes(filter = !is.na(effect) & effect < 0 & from != to), arrow = arrow_down, start_cap = cap, end_cap = cap) +
+    geom_edge_fan(aes(filter = !is.na(effect) & effect >= 0 & from != to), arrow = arrow_up, end_cap = cap) +
+    geom_edge_fan(aes(filter = !is.na(effect) & effect < 0 & from != to), arrow = arrow_down, end_cap = cap) +
     geom_edge_fan(aes(filter = is.na(effect) & from != to)) +
     geom_node_point(aes(colour = color_by, size = as.character(is_tf))) +
     theme_graph(base_family = "Helvetica") +
