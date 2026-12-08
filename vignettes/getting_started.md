@@ -259,12 +259,12 @@ write_rds(dataset, "dataset.rds", compress = "gz")
 ## Step 8 alternative: Convert to an anndata/SCE/Seurat object
 
 dyngen 1.0.0 allows converting the output to an `anndata`, `SCE` or
-`Seurat` object as well. Check out the [anndata
-documentation](https://cran.r-project.org/package=anndata) on how to
-install anndata for R.
+`Seurat` object as well. The `anndata` object is created with
+[anndataR](https://bioconductor.org/packages/anndataR), which needs the
+`rhdf5` package to write an h5ad file.
 
 ``` r
-library(anndata)
+library(anndataR)
 ad <- as_anndata(model)
 ad$write_h5ad("dataset.h5ad")
 
