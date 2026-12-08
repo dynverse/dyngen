@@ -19,8 +19,10 @@ generate_dataset(
 
 \item{format}{Which output format to use, must be one of 'dyno' (requires \code{dynwrap}), 'sce' (requires \code{SingleCellExperiment}), 'seurat' (requires \code{Seurat}), 'anndata' (requires \code{anndataR}), 'list' or 'none'.}
 
-\item{output_dir}{If not \code{NULL}, then the generated model and dynwrap
-dataset will be written to files in this directory.}
+\item{output_dir}{If not \code{NULL}, the generated model (\code{model.rds}), the dataset
+(\code{dataset.rds}, or \code{dataset.h5ad} for the anndata format) and the overview plot
+(\code{plot.pdf}, if \code{make_plots} is \code{TRUE}) are written to this directory.
+The directory is created if it does not exist yet.}
 
 \item{make_plots}{Whether or not to generate an overview of the dataset.}
 
