@@ -242,7 +242,7 @@ gold_standard_default <- function(
       gold_sim_vectors[[to_]] <- cbind(gold_sim_vectors[[to_]], end_state)
     }
   }
-  cat("\n")
+  if (model$verbose) cat("\n")
 
   meta <- map_df(gold_sim_outputs, "meta")
   counts <- do.call(rbind, map(gold_sim_outputs, "counts")) |> Matrix::Matrix(sparse = TRUE)
