@@ -38,11 +38,11 @@ plot_backbone_statenet <- function(model, detailed = FALSE) {
   if (detailed) {
     edges <- .generate_gold_standard_mod_changes(edges) |>
       rename(
-        from = .data$from_,
-        to = .data$to_,
-        from_ = .data$from,
-        to_ = .data$to,
-        module_progression = .data$mod_diff
+        from = "from_",
+        to = "to_",
+        from_ = "from",
+        to_ = "to",
+        module_progression = "mod_diff"
       ) |>
       mutate(
         to_cap = ifelse(.data$to == .data$to_, large_cap, small_cap)
