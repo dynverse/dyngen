@@ -256,6 +256,9 @@ feature_network_default <- function(
       )
   }
 
+  # all targets need to be downstream of at least one tf
+  target_regnet <- .feature_network_connect_to_tfs(target_regnet, tf_names)
+
   # rename non-tf features
   target_names <- unique(c(target_regnet$from, target_regnet$to)) |> setdiff(tf_names)
   target_mapper <-
@@ -281,6 +284,45 @@ feature_network_default <- function(
     target_network = target_regnet,
     target_info = target_info
   )
+}
+
+# Targets are meant to be downstream of at least one TF. A target has no such path when
+# all of its regulators are targets that are not downstream of a TF themselves, for
+# instance when it was given itself or one of its own targets as a regulator.
+# Such a target gets one of its regulators replaced by a feature that is downstream of a
+# TF, so its number of regulators stays the same. Nothing is changed (and no random
+# numbers are drawn) if every target already is downstream of a TF.
+.feature_network_connect_to_tfs <- function(target_regnet, tf_names) {
+  targets <- setdiff(unique(c(target_regnet$from, target_regnet$to)), tf_names)
+
+  repeat {
+    gr <- igraph::graph_from_data_frame(target_regnet, vertices = c(tf_names, targets))
+    is_connected <- colSums(is.finite(igraph::distances(gr, v = tf_names, mode = "out"))) > 0
+    disconnected <- targets[!is_connected[targets]]
+
+    if (length(disconnected) == 0) {
+      break
+    }
+
+    # repair the target with the most disconnected targets downstream of it
+    num_downstream <- rowSums(is.finite(
+      igraph::distances(gr, v = disconnected, to = disconnected, mode = "out")
+    ))
+    target <- disconnected[[which.max(num_downstream)]]
+
+    connected <- names(is_connected)[is_connected]
+    new_reg <- connected[[sample.int(length(connected), 1, prob = igraph::degree(gr)[connected] + 1)]]
+
+    # none of the current regulators of this target is downstream of a tf
+    ix <- match(target, target_regnet$to)
+    if (is.na(ix)) {
+      target_regnet <- bind_rows(target_regnet, tibble(from = new_reg, to = target))
+    } else {
+      target_regnet$from[[ix]] <- new_reg
+    }
+  }
+
+  target_regnet
 }
 
 #' @importFrom Matrix summary
