@@ -65,6 +65,10 @@ generate_dataset <- function(
   assert_that(is(model, "dyngen::init"))
   format <- match.arg(format)
 
+  # check for the packages that this format needs before simulating,
+  # and not after the long computation
+  .require_format_packages(format)
+
   if (!is.null(output_dir)) {
     assert_that(is.character(output_dir), length(output_dir) == 1)
 
