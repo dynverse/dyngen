@@ -1,5 +1,5 @@
-pandoc: 3.1.11
-pkgdown: 2.2.0
+pandoc: 3.8.3
+pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
   advanced_topics/comparison_reference: advanced_topics/comparison_reference.html
@@ -11,7 +11,7 @@ articles:
   advanced_topics/simulating_batch_effects: advanced_topics/simulating_batch_effects.html
   advanced_topics/simulating_knockouts: advanced_topics/simulating_knockouts.html
   advanced_topics/tweaking_parameters: advanced_topics/tweaking_parameters.html
-last_built: 2026-04-01T07:49Z
+last_built: 2026-12-16T15:39Z
 urls:
   reference: https://dyngen.dynverse.org/reference
   article: https://dyngen.dynverse.org/articles
