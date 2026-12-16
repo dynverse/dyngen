@@ -53,7 +53,7 @@ backbone_bifurcating_converging <- function() {
     "sB", "sC", "+C1,+C2,+C3,+C4", FALSE, FALSE, 60,
     "sB", "sD", "+D1,+D2,+D3,+D4", FALSE, FALSE, 60,
     "sC", "sE", "+E1,+D1,+D2,+D3,+D4", FALSE, FALSE, 120,
-    "sD", "sE", "+E1,+C1,+C3,+C3,+C4", FALSE, FALSE, 120,
+    "sD", "sE", "+E1,+C1,+C2,+C3,+C4", FALSE, FALSE, 120,
     "sE", "sF", "+F1,+F2", FALSE, FALSE, 80
   )
 
