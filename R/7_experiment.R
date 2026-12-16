@@ -389,7 +389,8 @@ experiment_synchronised <- function(
     numbers$num_cells,
     function(gr, num) {
       candi <- which(sim_meta2$timepoint_group == gr)
-      sample(candi, size = num, replace = TRUE)
+      # index into candi: sample(candi, ...) would draw from 1:candi if there is only one candidate
+      candi[sample.int(length(candi), size = num, replace = TRUE)]
     }
   ) |>
     unlist()
