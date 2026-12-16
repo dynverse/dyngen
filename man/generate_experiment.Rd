@@ -29,8 +29,9 @@ experiment_synchronised(
 \arguments{
 \item{model}{A dyngen intermediary model for which the simulations have been run with \code{\link[=generate_cells]{generate_cells()}}.}
 
-\item{realcount}{The name of a dataset in \link{realcounts}. If \code{NULL}, a random
-dataset will be sampled from \link{realcounts}.}
+\item{realcount}{The name of a dataset in \link{realcounts}, or a count matrix
+(dense or sparse) with cells in the rows and genes in the columns.
+If \code{NULL}, a random dataset will be sampled from \link{realcounts}.}
 
 \item{map_reference_cpm}{Whether or not to try to match the CPM distribution to that of a reference dataset.}
 
