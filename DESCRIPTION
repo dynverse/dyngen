@@ -31,7 +31,7 @@ Imports:
     dynutils (>= 1.0.10),
     ggplot2,
     ggraph (>= 2.0),
-    GillespieSSA2 (>= 0.2.6),
+    GillespieSSA2 (>= 0.4.0),
     grDevices,
     grid,
     igraph (>= 1.3.0),
