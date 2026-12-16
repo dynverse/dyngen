@@ -165,6 +165,11 @@ See Supplementary Figure 7A from the dyngen paper for an illustration of how the
 <p><code>experiment_synchronised()</code> samples the cells along the simulation timeline by binning it into <code>num_timepoints</code>
 groups separated by <code>num_timepoints-1</code> gaps.
 See Supplementary Figure 7B from the dyngen paper for an illustration of how the timepoint groups are computed.</p>
+<p>Cells are sampled from the simulation steps with replacement, so the same step can be sampled more than once.
+This happens more often when there are few simulation steps for the number of cells, see <code>num_simulations</code>
+and <code>census_interval</code> in <code><a href="generate_cells.html">simulation_default()</a></code>. Cells that were sampled from the same step have different
+mRNA counts, because the capture of molecules is simulated for each cell separately, but they have the same
+protein counts.</p>
     </div>
 
     <div id="ref-examples">

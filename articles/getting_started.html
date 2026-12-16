@@ -327,10 +327,11 @@ follows.</p>
 <h3 id="step-8-alternative-convert-to-an-anndatasceseurat-object">Step 8 alternative: Convert to an anndata/SCE/Seurat object<a class="anchor" aria-label="anchor" href="#step-8-alternative-convert-to-an-anndatasceseurat-object"></a>
 </h3>
 <p>dyngen 1.0.0 allows converting the output to an <code>anndata</code>,
-<code>SCE</code> or <code>Seurat</code> object as well. Check out the <a href="https://cran.r-project.org/package=anndata" class="external-link">anndata
-documentation</a> on how to install anndata for R.</p>
+<code>SCE</code> or <code>Seurat</code> object as well. The
+<code>anndata</code> object is created with <a href="https://bioconductor.org/packages/anndataR" class="external-link">anndataR</a>, which
+needs the <code>rhdf5</code> package to write an h5ad file.</p>
 <div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://anndata.dynverse.org" class="external-link">anndata</a></span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://anndataR.scverse.org/" class="external-link">anndataR</a></span><span class="op">)</span></span>
 <span><span class="va">ad</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/convert.html">as_anndata</a></span><span class="op">(</span><span class="va">model</span><span class="op">)</span></span>
 <span><span class="va">ad</span><span class="op">$</span><span class="fu">write_h5ad</span><span class="op">(</span><span class="st">"dataset.h5ad"</span><span class="op">)</span></span>
 <span></span>

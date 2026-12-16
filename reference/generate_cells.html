@@ -176,7 +176,11 @@ of the simulations.
 
 
 <dt id="arg-compute-rna-velocity">compute_rna_velocity<a class="anchor" aria-label="anchor" href="#arg-compute-rna-velocity"></a></dt>
-<dd><p>Whether or not to compute the propensity ratios after simulation.</p></dd>
+<dd><p>Whether or not to compute the RNA velocity of each gene at each simulation step.
+This is the rate at which the number of mRNA molecules of the gene changes, counting pre-mRNA and mRNA together:
+the propensity of its transcription minus the propensities of the degradation of its pre-mRNA and of its mRNA.
+Splicing does not change this number. Methods that estimate RNA velocity from data usually estimate
+the change in the number of spliced mRNA molecules instead.</p></dd>
 
 
 <dt id="arg-kinetics-noise-function">kinetics_noise_function<a class="anchor" aria-label="anchor" href="#arg-kinetics-noise-function"></a></dt>
@@ -190,7 +194,12 @@ modifies them, and returns them as a list. See <code><a href="kinetics_noise.htm
 
 
 <dt id="arg-seed">seed<a class="anchor" aria-label="anchor" href="#arg-seed"></a></dt>
-<dd><p>A set of seeds for each of the simulations.</p></dd>
+<dd><p>A set of seeds for each of the simulations. <code>generate_cells()</code> calls <code><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed()</a></code> with the seed
+of a simulation before it runs that simulation. Unless the simulations run in parallel, this also changes
+the state of the random number generator of the R session.
+By default the seeds are sampled from <code>1</code> to <code>10 * num_simulations</code>, separately for each call of
+<code>simulation_type_wild_type()</code> and <code>simulation_type_knockdown()</code>, so the same seed can occur in both.
+A wild-type and a knockdown simulation with the same seed are identical up to the knockdown.</p></dd>
 
 
 <dt id="arg-timepoint">timepoint<a class="anchor" aria-label="anchor" href="#arg-timepoint"></a></dt>
@@ -212,6 +221,15 @@ modifies them, and returns them as a list. See <code><a href="kinetics_noise.htm
     <div id="value">
     <h2>Value</h2>
     <p>A dyngen model.</p>
+    </div>
+    <div id="details">
+    <h2>Details</h2>
+    <p>After the simulations have run, every simulation step is mapped to the gold standard step that it is most
+similar to (see <code>distance_metric</code> in <code><a href="initialise_model.html">initialise_model()</a></code>). This gives the edge of the backbone that the step
+is on and how far along that edge it is. These positions are then rescaled for each edge separately, so that
+the steps that were mapped to an edge span it from its start to its end. On an edge with only a few steps,
+for instance a branch that is rarely taken or one that a knockdown has disabled, these steps are thereby
+spread out over the whole edge.</p>
     </div>
     <div id="see-also">
     <h2>See also</h2>
