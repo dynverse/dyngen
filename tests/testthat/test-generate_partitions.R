@@ -1,5 +1,3 @@
-context(".generate_partitions")
-
 test_that("num_tfs_sampler works as expected", {
   num_tfs <- 90
   num_modules <- 8
