@@ -59,7 +59,8 @@ wrap_dataset(
 
 \item{store_cellwise_grn}{Whether or not to also store cellwise GRN information.}
 
-\item{store_rna_velocity}{WHether or not to store the log propensity ratios.}
+\item{store_rna_velocity}{Whether or not to store the RNA velocity of each gene in each cell.
+See \code{compute_rna_velocity} in \code{\link[=simulation_default]{simulation_default()}} for how it is defined.}
 
 \item{format}{Which output format to use, must be one of 'dyno' (requires \code{dynwrap}), 'sce' (requires \code{SingleCellExperiment}), 'seurat' (requires \code{Seurat}), 'anndata' (requires \code{anndataR}), 'list' or 'none'.}
 }

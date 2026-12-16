@@ -59,6 +59,12 @@ See Supplementary Figure 7A from the dyngen paper for an illustration of how the
 \code{\link[=experiment_synchronised]{experiment_synchronised()}} samples the cells along the simulation timeline by binning it into \code{num_timepoints}
 groups separated by \code{num_timepoints-1} gaps.
 See Supplementary Figure 7B from the dyngen paper for an illustration of how the timepoint groups are computed.
+
+Cells are sampled from the simulation steps with replacement, so the same step can be sampled more than once.
+This happens more often when there are few simulation steps for the number of cells, see \code{num_simulations}
+and \code{census_interval} in \code{\link[=simulation_default]{simulation_default()}}. Cells that were sampled from the same step have different
+mRNA counts, because the capture of molecules is simulated for each cell separately, but they have the same
+protein counts.
 }
 \examples{
 names(list_experiment_samplers())

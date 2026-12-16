@@ -11,6 +11,12 @@
 #' groups separated by `num_timepoints-1` gaps.
 #' See Supplementary Figure 7B from the dyngen paper for an illustration of how the timepoint groups are computed.
 #'
+#' Cells are sampled from the simulation steps with replacement, so the same step can be sampled more than once.
+#' This happens more often when there are few simulation steps for the number of cells, see `num_simulations`
+#' and `census_interval` in [simulation_default()]. Cells that were sampled from the same step have different
+#' mRNA counts, because the capture of molecules is simulated for each cell separately, but they have the same
+#' protein counts.
+#'
 #' @param model A dyngen intermediary model for which the simulations have been run with [generate_cells()].
 #' @param weight_bw \[snapshot\] A bandwidth parameter for determining the distribution of
 #'   cells along each edge in order to perform weighted sampling.

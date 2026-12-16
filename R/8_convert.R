@@ -5,7 +5,8 @@
 #' @param model A dyngen output model for which the experiment has been emulated with [generate_experiment()].
 #' @param store_cellwise_grn Whether or not to also store cellwise GRN information.
 #' @param store_dimred Whether or not to store the dimensionality reduction constructed on the true counts.
-#' @param store_rna_velocity WHether or not to store the log propensity ratios.
+#' @param store_rna_velocity Whether or not to store the RNA velocity of each gene in each cell.
+#'   See `compute_rna_velocity` in [simulation_default()] for how it is defined.
 #'
 #' @return A dataset object.
 #'

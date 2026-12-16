@@ -14,7 +14,7 @@
 #'
 #' `sampler_tfs()` mutates the `feature_info` data frame by adding the following columns:
 #'  * `transcription_rate`: the rate at which pre-mRNAs are transcribed,
-#'     in pre-mRNA / hour. Default distribution: U(1, 2).
+#'     in pre-mRNA / hour. Default distribution: U(10, 20).
 #'  * `translation_rate`:  the rate at which mRNAs are translated into proteins,
 #'     in protein / mRNA / hour. Default distribution: U(100, 150).
 #'  * `mrna_halflife`: the half-life of (pre-)mRNA molecules, in hours.
@@ -22,14 +22,12 @@
 #'  * `protein_halflife`: the half-life of proteins, in hours.
 #'     Default distribution: U(5, 10).
 #'  * `splicing_rate`: the rate at which pre-mRNAs are spliced into mRNAs,
-#'     in reactions / hour. Default value: log(2) / (10/60), which corresponds to a half-life of 10 minutes.
+#'     in reactions / hour. Default value: log(2) / 2, which corresponds to a half-life of 2 hours.
 #'  * `independence`: the degree to which all regulators need to be bound for transcription to occur (0), or
-#'     whether transcription can occur if only one of the regulators is bound (1).
+#'     whether transcription can occur if only one of the regulators is bound (1). Default value: 1.
 #'
-#' `sampler_nontfs()` samples the `transcription_rate`, `translation_rate`,
-#'   `mrna_halflife` and `protein_halflife` from a supplementary file of Schwannhäusser et al.,
-#'   2011, doi.org/10.1038/nature10098. `splicing_rate` is by default the same as in `sampler_tfs()`.
-#'   `independence` is sampled from U(0, 1).
+#' `sampler_nontfs()` adds the same columns for the genes that are not transcription factors
+#'   (the targets and the housekeeping genes). By default it is the same sampler as `sampler_tfs()`.
 #'
 #' `sampler_interactions()` mutates the `feature_network` data frame by adding the following columns.
 #'  * `effect`: the effect of the interaction; upregulating = +1, downregulating = -1.

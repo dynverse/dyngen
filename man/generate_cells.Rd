@@ -59,7 +59,11 @@ simulation_type_knockdown(
 
 \item{compute_dimred}{Whether to perform a dimensionality reduction after simulation.}
 
-\item{compute_rna_velocity}{Whether or not to compute the propensity ratios after simulation.}
+\item{compute_rna_velocity}{Whether or not to compute the RNA velocity of each gene at each simulation step.
+This is the rate at which the number of mRNA molecules of the gene changes, counting pre-mRNA and mRNA together:
+the propensity of its transcription minus the propensities of the degradation of its pre-mRNA and of its mRNA.
+Splicing does not change this number. Methods that estimate RNA velocity from data usually estimate
+the change in the number of spliced mRNA molecules instead.}
 
 \item{kinetics_noise_function}{A function that will generate noise to the kinetics of each simulation.
 It takes the \code{feature_info} and \code{feature_network} as input parameters,
@@ -67,7 +71,12 @@ modifies them, and returns them as a list. See \code{\link[=kinetics_noise_none]
 
 \item{num_simulations}{The number of simulations to run.}
 
-\item{seed}{A set of seeds for each of the simulations.}
+\item{seed}{A set of seeds for each of the simulations. \code{\link[=generate_cells]{generate_cells()}} calls \code{\link[=set.seed]{set.seed()}} with the seed
+of a simulation before it runs that simulation. Unless the simulations run in parallel, this also changes
+the state of the random number generator of the R session.
+By default the seeds are sampled from \code{1} to \code{10 * num_simulations}, separately for each call of
+\code{\link[=simulation_type_wild_type]{simulation_type_wild_type()}} and \code{\link[=simulation_type_knockdown]{simulation_type_knockdown()}}, so the same seed can occur in both.
+A wild-type and a knockdown simulation with the same seed are identical up to the knockdown.}
 
 \item{timepoint}{The relative time point of the knockdown}
 
@@ -84,6 +93,14 @@ A dyngen model.
 \code{\link[=generate_cells]{generate_cells()}} runs simulations in order to determine the gold standard
 of the simulations.
 \code{\link[=simulation_default]{simulation_default()}} is used to configure parameters pertaining this process.
+}
+\details{
+After the simulations have run, every simulation step is mapped to the gold standard step that it is most
+similar to (see \code{distance_metric} in \code{\link[=initialise_model]{initialise_model()}}). This gives the edge of the backbone that the step
+is on and how far along that edge it is. These positions are then rescaled for each edge separately, so that
+the steps that were mapped to an edge span it from its start to its end. On an edge with only a few steps,
+for instance a branch that is rarely taken or one that a knockdown has disabled, these steps are thereby
+spread out over the whole edge.
 }
 \examples{
 library(dplyr)
