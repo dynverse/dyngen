@@ -19,6 +19,10 @@ Several fixes change the datasets generated for a given seed: those marked
   not a multiple of `census_interval`). dyngen re-exports `ode_em()`, whose noise
   now scales with `sqrt(tau)`.
 
+* MINOR CHANGE: Require dynutils >= 1.0.11, which avoids `NaN` distances for
+  simulation steps in which every molecule count is zero; these made
+  `generate_cells()` fail (#47).
+
 * BUG FIX `simulation_type_knockdown()`: Knockdowns with several candidate genes
   no longer fail with incompatible tibble sizes (#45, #56, #66). Thanks to
   Louise Deconinck (#57).
