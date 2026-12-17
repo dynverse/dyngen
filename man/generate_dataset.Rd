@@ -31,7 +31,12 @@ The directory is created if it does not exist yet.}
 \item{store_cellwise_grn}{Whether or not to also store cellwise GRN information.}
 
 \item{store_rna_velocity}{Whether or not to store the RNA velocity of each gene in each cell.
-See \code{compute_rna_velocity} in \code{\link[=simulation_default]{simulation_default()}} for how it is defined.}
+Three matrices are stored: \code{rna_velocity}, the change in pre-mRNA and mRNA together,
+and \code{rna_velocity_spliced} and \code{rna_velocity_unspliced}, the change in mRNA and in pre-mRNA alone.
+See \code{compute_rna_velocity} in \code{\link[=simulation_default]{simulation_default()}} for how they are defined.
+The dyno format stores the spliced and unspliced velocities as the extra fields
+\code{rna_velocity_spliced} and \code{rna_velocity_unspliced}; the Seurat format stores them as the assays
+\code{rnavelocityspliced} and \code{rnavelocityunspliced}.}
 }
 \value{
 A list containing a dyngen model (\code{li$model}) and a dynwrap dataset (\code{li$dataset}).

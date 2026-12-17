@@ -135,11 +135,17 @@ generate_experiment <- function(model) {
     sim_cellwise_grn <- NULL
   }
 
+  # models simulated with dyngen <= 1.1.1 only have the total velocity
+  sim_rna_velocity <- list()
   if (model$simulation_params$compute_rna_velocity) {
-    sim_rna_velocity <- model$simulations$rna_velocity[step_ixs, , drop = FALSE]
-    rownames(sim_rna_velocity) <- cell_info$cell_id
-  } else {
-    sim_rna_velocity <- NULL
+    for (name in c("rna_velocity", "rna_velocity_spliced", "rna_velocity_unspliced")) {
+      velocity <- model$simulations[[name]]
+      if (!is.null(velocity)) {
+        velocity <- velocity[step_ixs, , drop = FALSE]
+        rownames(velocity) <- cell_info$cell_id
+        sim_rna_velocity[[name]] <- velocity
+      }
+    }
   }
 
   # combine into final count matrix
@@ -150,7 +156,9 @@ generate_experiment <- function(model) {
     feature_info = model$feature_info,
     cell_info = cell_info,
     cellwise_grn = sim_cellwise_grn,
-    rna_velocity = sim_rna_velocity
+    rna_velocity = sim_rna_velocity$rna_velocity,
+    rna_velocity_spliced = sim_rna_velocity$rna_velocity_spliced,
+    rna_velocity_unspliced = sim_rna_velocity$rna_velocity_unspliced
   )
 
   .add_timing(model, "7_experiment", "end")
