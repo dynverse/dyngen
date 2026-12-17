@@ -3,7 +3,7 @@
 #' Assume the given models have the exact same feature ids and ran up until the `generate_cells()` step.
 #' In addition, the user is expected to run `generate_experiment()` on the combined models.
 #'
-#' See the [vignette on simulating batch effects](https://dyngen.dynverse.org/articles/advanced_topics/simulating_knockouts.html) on how to use this function.
+#' See the [vignette on simulating batch effects](https://dyngen.dynverse.org/articles/advanced_topics/simulating_batch_effects.html) on how to use this function.
 #'
 #' @param models A named list of models. The names of the list will be used to
 #'   prefix the different cellular states in the combined model.
