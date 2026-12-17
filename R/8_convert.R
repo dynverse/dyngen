@@ -6,7 +6,12 @@
 #' @param store_cellwise_grn Whether or not to also store cellwise GRN information.
 #' @param store_dimred Whether or not to store the dimensionality reduction constructed on the true counts.
 #' @param store_rna_velocity Whether or not to store the RNA velocity of each gene in each cell.
-#'   See `compute_rna_velocity` in [simulation_default()] for how it is defined.
+#'   Three matrices are stored: `rna_velocity`, the change in pre-mRNA and mRNA together,
+#'   and `rna_velocity_spliced` and `rna_velocity_unspliced`, the change in mRNA and in pre-mRNA alone.
+#'   See `compute_rna_velocity` in [simulation_default()] for how they are defined.
+#'   The dyno format stores the spliced and unspliced velocities as the extra fields
+#'   `rna_velocity_spliced` and `rna_velocity_unspliced`; the Seurat format stores them as the assays
+#'   `rnavelocityspliced` and `rnavelocityunspliced`.
 #'
 #' @return A dataset object.
 #'
@@ -103,6 +108,8 @@ as_dyno <- function(
       "dynwrap::with_rna_velocity",
       rna_velocity = model$experiment$rna_velocity
     )
+    dataset$rna_velocity_spliced <- model$experiment$rna_velocity_spliced
+    dataset$rna_velocity_unspliced <- model$experiment$rna_velocity_unspliced
   }
 
   dataset
@@ -171,6 +178,8 @@ as_anndata <- function(
 
   if (store_rna_velocity) {
     ad_args$layers$rna_velocity <- model$experiment$rna_velocity
+    ad_args$layers$rna_velocity_spliced <- model$experiment$rna_velocity_spliced
+    ad_args$layers$rna_velocity_unspliced <- model$experiment$rna_velocity_unspliced
   }
 
   do.call(anndataR::AnnData, ad_args)
@@ -243,7 +252,11 @@ as_sce <- function(
   }
 
   if (store_rna_velocity) {
-    sce_args$assays$rna_velocity <- t(model$experiment$rna_velocity)
+    for (name in c("rna_velocity", "rna_velocity_spliced", "rna_velocity_unspliced")) {
+      if (!is.null(model$experiment[[name]])) {
+        sce_args$assays[[name]] <- t(model$experiment[[name]])
+      }
+    }
   }
 
   do.call(SingleCellExperiment::SingleCellExperiment, sce_args)
@@ -339,9 +352,18 @@ as_seurat <- function(
   }
 
   if (store_rna_velocity) {
-    rna_velocity <- t(model$experiment$rna_velocity)
-    rownames(rna_velocity) <- rownames(feat_metadata)
-    seurat_obj[["rnavelocity"]] <- Seurat::CreateAssayObject(rna_velocity)
+    assay_names <- c(
+      rna_velocity = "rnavelocity",
+      rna_velocity_spliced = "rnavelocityspliced",
+      rna_velocity_unspliced = "rnavelocityunspliced"
+    )
+    for (name in names(assay_names)) {
+      if (!is.null(model$experiment[[name]])) {
+        rna_velocity <- t(model$experiment[[name]])
+        rownames(rna_velocity) <- rownames(feat_metadata)
+        seurat_obj[[assay_names[[name]]]] <- Seurat::CreateAssayObject(rna_velocity)
+      }
+    }
   }
 
   seurat_obj
@@ -434,6 +456,8 @@ as_list <- function(
 
   if (store_rna_velocity) {
     dataset$rna_velocity <- model$experiment$rna_velocity
+    dataset$rna_velocity_spliced <- model$experiment$rna_velocity_spliced
+    dataset$rna_velocity_unspliced <- model$experiment$rna_velocity_unspliced
   }
 
   dataset

@@ -60,7 +60,12 @@ wrap_dataset(
 \item{store_cellwise_grn}{Whether or not to also store cellwise GRN information.}
 
 \item{store_rna_velocity}{Whether or not to store the RNA velocity of each gene in each cell.
-See \code{compute_rna_velocity} in \code{\link[=simulation_default]{simulation_default()}} for how it is defined.}
+Three matrices are stored: \code{rna_velocity}, the change in pre-mRNA and mRNA together,
+and \code{rna_velocity_spliced} and \code{rna_velocity_unspliced}, the change in mRNA and in pre-mRNA alone.
+See \code{compute_rna_velocity} in \code{\link[=simulation_default]{simulation_default()}} for how they are defined.
+The dyno format stores the spliced and unspliced velocities as the extra fields
+\code{rna_velocity_spliced} and \code{rna_velocity_unspliced}; the Seurat format stores them as the assays
+\code{rnavelocityspliced} and \code{rnavelocityunspliced}.}
 
 \item{format}{Which output format to use, must be one of 'dyno' (requires \code{dynwrap}), 'sce' (requires \code{SingleCellExperiment}), 'seurat' (requires \code{Seurat}), 'anndata' (requires \code{anndataR}), 'list' or 'none'.}
 }

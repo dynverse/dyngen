@@ -86,7 +86,7 @@ combine_models <- function(models, duplicate_gold_standard = TRUE) {
           simulation_i = .data$simulation_i + simulation_i_offset
         )
     )
-    for (name in c("counts", "rna_velocity", "cellwise_grn", "reaction_firings", "reaction_propensities", "perturbed_parameters")) {
+    for (name in c("counts", "rna_velocity", "rna_velocity_spliced", "rna_velocity_unspliced", "cellwise_grn", "reaction_firings", "reaction_propensities", "perturbed_parameters")) {
       model_combined$simulations[[name]] <- rbind(
         model_combined$simulations[[name]],
         model$simulations[[name]]
@@ -105,7 +105,7 @@ combine_models <- function(models, duplicate_gold_standard = TRUE) {
       cell_id_offset <- nrow(model_combined$experiment$cell_info) %||% 0
       new_cell_ids <- paste0("cell", seq_len(nrow(model$experiment$cell_info)) + cell_id_offset)
 
-      for (name in c("counts_premrna", "counts_mrna", "counts_protein", "cellwise_grn", "rna_velocity")) {
+      for (name in c("counts_premrna", "counts_mrna", "counts_protein", "cellwise_grn", "rna_velocity", "rna_velocity_spliced", "rna_velocity_unspliced")) {
         new_mat <- model$experiment[[name]]
         if (!is.null(new_mat)) {
           rownames(new_mat) <- new_cell_ids
