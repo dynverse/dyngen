@@ -157,7 +157,12 @@
 
 <dt id="arg-store-rna-velocity">store_rna_velocity<a class="anchor" aria-label="anchor" href="#arg-store-rna-velocity"></a></dt>
 <dd><p>Whether or not to store the RNA velocity of each gene in each cell.
-See <code>compute_rna_velocity</code> in <code><a href="generate_cells.html">simulation_default()</a></code> for how it is defined.</p></dd>
+Three matrices are stored: <code>rna_velocity</code>, the change in pre-mRNA and mRNA together,
+and <code>rna_velocity_spliced</code> and <code>rna_velocity_unspliced</code>, the change in mRNA and in pre-mRNA alone.
+See <code>compute_rna_velocity</code> in <code><a href="generate_cells.html">simulation_default()</a></code> for how they are defined.
+The dyno format stores the spliced and unspliced velocities as the extra fields
+<code>rna_velocity_spliced</code> and <code>rna_velocity_unspliced</code>; the Seurat format stores them as the assays
+<code>rnavelocityspliced</code> and <code>rnavelocityunspliced</code>.</p></dd>
 
 
 <dt id="arg-format">format<a class="anchor" aria-label="anchor" href="#arg-format"></a></dt>

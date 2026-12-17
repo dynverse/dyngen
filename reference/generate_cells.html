@@ -177,10 +177,15 @@ of the simulations.
 
 <dt id="arg-compute-rna-velocity">compute_rna_velocity<a class="anchor" aria-label="anchor" href="#arg-compute-rna-velocity"></a></dt>
 <dd><p>Whether or not to compute the RNA velocity of each gene at each simulation step.
-This is the rate at which the number of mRNA molecules of the gene changes, counting pre-mRNA and mRNA together:
-the propensity of its transcription minus the propensities of the degradation of its pre-mRNA and of its mRNA.
-Splicing does not change this number. Methods that estimate RNA velocity from data usually estimate
-the change in the number of spliced mRNA molecules instead.</p></dd>
+Three velocities are computed, each the rate at which a number of molecules of the gene changes:</p><ul><li><p><code>rna_velocity</code>: pre-mRNA and mRNA counted together, matching the <code>counts</code> of the output.
+This is the propensity of transcription minus the propensities of the degradation of pre-mRNA and of mRNA.
+Splicing does not change this number.</p></li>
+<li><p><code>rna_velocity_spliced</code>: mRNA only, matching the spliced counts.
+This is the propensity of splicing minus the propensity of the degradation of mRNA,
+and is what methods that estimate RNA velocity from spliced and unspliced counts estimate.</p></li>
+<li><p><code>rna_velocity_unspliced</code>: pre-mRNA only, matching the unspliced counts.
+This is the propensity of transcription minus the propensities of splicing and of the degradation of pre-mRNA.</p></li>
+</ul><p><code>rna_velocity</code> is the sum of the other two.</p></dd>
 
 
 <dt id="arg-kinetics-noise-function">kinetics_noise_function<a class="anchor" aria-label="anchor" href="#arg-kinetics-noise-function"></a></dt>
