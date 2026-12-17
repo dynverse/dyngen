@@ -21,7 +21,7 @@ Assume the given models have the exact same feature ids and ran up until the \co
 In addition, the user is expected to run \code{generate_experiment()} on the combined models.
 }
 \details{
-See the \href{https://dyngen.dynverse.org/articles/advanced_topics/simulating_knockouts.html}{vignette on simulating batch effects} on how to use this function.
+See the \href{https://dyngen.dynverse.org/articles/advanced_topics/simulating_batch_effects.html}{vignette on simulating batch effects} on how to use this function.
 }
 \examples{
 \donttest{
