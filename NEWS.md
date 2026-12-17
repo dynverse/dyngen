@@ -1,3 +1,84 @@
+# dyngen 1.2.0
+
+Several fixes change the datasets generated for a given seed: those marked
+"changes results" below, and the switch to GillespieSSA2 0.4.0.
+
+* NEW FEATURE `generate_cells()`: With `compute_rna_velocity = TRUE`, also
+  compute `rna_velocity_spliced`, the rate of change of the mRNA, which is what
+  velocity methods such as velocyto and scVelo estimate, and
+  `rna_velocity_unspliced`, the rate of change of the pre-mRNA. They are stored
+  next to `rna_velocity`, which is unchanged and is their sum, in the experiment
+  and in every output format (#83).
+
+* MINOR CHANGE: Require GillespieSSA2 >= 0.4.0 (#70). It compiles the reactions of
+  a model once per session, so generating many datasets in one session no longer
+  fails with "maximal number of DLLs reached". It also records the state in which
+  each simulation ends, so the burn-in, the simulation and a knockdown, and the
+  edges of the gold standard, now start from the state the previous phase ended in
+  instead of from its last census (changes results when the length of a phase is
+  not a multiple of `census_interval`). dyngen re-exports `ode_em()`, whose noise
+  now scales with `sqrt(tau)`.
+
+* MINOR CHANGE: Require dynutils >= 1.0.11, which avoids `NaN` distances for
+  simulation steps in which every molecule count is zero; these made
+  `generate_cells()` fail (#47).
+
+* BUG FIX `simulation_type_knockdown()`: Knockdowns with several candidate genes
+  no longer fail with incompatible tibble sizes (#45, #56, #66). Thanks to
+  Louise Deconinck (#57).
+
+* BUG FIX `generate_kinetics()`: Use `sampler_nontfs` for the genes that are not
+  transcription factors; it was ignored and `sampler_tfs` used instead (#67).
+
+* BUG FIX `generate_dataset()`: Write the model, dataset and plot inside
+  `output_dir`, and create it before simulating (#68).
+
+* BUG FIX `plot_backbone_statenet()`, `plot_backbone_modulenet()`,
+  `plot_feature_network()`, `plot_summary()`: Avoid a memory error in ggraph that
+  crashed R on Windows when an edge was shorter than its start cap (#69).
+
+* BUG FIX `experiment_synchronised()`: Sample the right cells from a time point
+  with a single candidate step (#71).
+
+* BUG FIX `generate_experiment()`: Accept a dense or non-column-compressed
+  reference count matrix (#72).
+
+* BUG FIX `backbone_disconnected()`: `num_common_modules = 0` no longer creates a
+  common module (#60, #73).
+
+* BUG FIX `backbone_bifurcating_converging()`: Switch on module C2 instead of C3
+  twice on the edge from sD to sE (#74; changes results).
+
+* BUG FIX `generate_gold_standard()`: Average the end states of edges that
+  converge on the same state instead of keeping the last one (#75; changes
+  results for converging and cyclic backbones).
+
+* BUG FIX `generate_feature_network()`: Connect every target gene to a
+  transcription factor, as described in the paper (#64, #76; changes results).
+
+* BUG FIX: Only add downloads that completed and can be read to the cache, so a
+  failed download no longer leaves a broken file behind (#78).
+
+* MINOR CHANGE `generate_gold_standard()`: Print nothing when `verbose` is off
+  (#77).
+
+* MINOR CHANGE `as_dyno()`, `as_sce()`, `as_seurat()`, `as_anndata()`: Say which
+  package to install when it is missing (#79).
+
+* MINOR CHANGE `plot_backbone_statenet()`: Replace a deprecated use of `.data` in
+  `rename()` (#80).
+
+* DOCUMENTATION: Describe the RNA velocity that is returned, the default
+  kinetics, how seeds are used, that cells are sampled with replacement and how
+  the position of a step on an edge is determined; use anndataR in the getting
+  started vignette (#82).
+
+* DATA `example_model`: Regenerated with this version and GillespieSSA2 0.4.0.
+
+* INFRASTRUCTURE: Run the experiment sampling tests, test every backbone, skip the
+  tests that download reference data on CRAN and when offline, and drop
+  `context()`, `expect_is()` and the magrittr pipe from the tests (#81).
+
 # dyngen 1.1.1
 
 * BUG FIX `wrap_dataset()`: Guard examples (`anndata`, `sce`, `seurat`, `dyno`) with `requireNamespace()` checks so CRAN tests do not fail when optional packages are unavailable.

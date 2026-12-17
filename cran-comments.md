@@ -1,22 +1,20 @@
-# dyngen 1.1.0
+# dyngen 1.2.0
 
-* BREAKING CHANGE: Minimum R version bumped to 4.1.0.
+* MINOR CHANGE: Require GillespieSSA2 >= 0.4.0, now on CRAN.
 
-* MINOR CHANGE `as_anndata()`: Replace the `anndata` R package (Python-based)
-  with `anndataR` (Bioconductor), removing the Python dependency from the
-  `anndata` output format.
+* NEW FEATURE `generate_cells()`: Also compute the spliced and unspliced RNA
+  velocity.
 
-* MINOR CHANGE `plot_simulation_expression()`: Move `ggrepel` from `Imports`
-  to `Suggests`.
+* BUG FIX: Several fixes in the simulation, the gold standard, the feature
+  network, the backbones, the experiment sampling, the download cache and the
+  plotting functions. See NEWS.md.
 
-* MINOR CHANGE: Replace `magrittr::%>%` with the native pipe `|>`, deprecated
-  dplyr/tidyr verbs with their modern equivalents, and deprecated ggplot2 APIs
-  with current ones throughout the package.
-
-* BUG FIX `get_timings()`: Compatibility with dplyr >= 1.1.0.
-
-* BUG FIX `bblego_linear()`: Fix broken pipe chain in `doublerep2` type.
+* DATA `example_model`: Regenerated with this version.
 
 ## R CMD check results
 
 0 errors ✔ | 0 warnings ✔ | 0 notes ✔
+
+## Reverse dependencies
+
+There are no reverse dependencies on CRAN.
